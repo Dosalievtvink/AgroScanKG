@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.vercel/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+*.log
+/AgroscanKG_20251211_104424_0000.pptx.pdf
+
+.vercel
+.env*

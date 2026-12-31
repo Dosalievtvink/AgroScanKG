@@ -1,0 +1,306 @@
+import type { EntityKind } from "@/domain";
+
+export type Language = "ru" | "en" | "ky";
+export type Copy = Record<Language, string>;
+
+export function label(ru: string, en: string, ky: string): Copy {
+  return { ru, en, ky };
+}
+
+export const registry = {
+  customers: {
+    path: "/customers",
+    title: label("Клиенты", "Customers", "Кардарлар"),
+    description: label(
+      "Контакты и история работы с заказчиками",
+      "Contacts and customer history",
+      "Байланыштар жана кардарлар менен иштөө тарыхы",
+    ),
+    create: label("Новый клиент", "New customer", "Жаңы кардар"),
+  },
+  farms: {
+    path: "/farms",
+    title: label("Хозяйства", "Farms", "Чарбалар"),
+    description: label(
+      "Реестр хозяйств, владельцев и земельных участков",
+      "Farm, owner and land registry",
+      "Чарбалардын, ээлеринин жана жер тилкелеринин реестри",
+    ),
+    create: label("Новое хозяйство", "New farm", "Жаңы чарба"),
+  },
+  fields: {
+    path: "/fields",
+    title: label("Поля", "Fields", "Талаалар"),
+    description: label(
+      "Сельскохозяйственные участки, культуры и обследования",
+      "Agricultural plots, crops and surveys",
+      "Айыл чарба тилкелери, өсүмдүктөр жана изилдөөлөр",
+    ),
+    create: label("Новое поле", "New field", "Жаңы талаа"),
+  },
+  orders: {
+    path: "/orders",
+    title: label("Заказы", "Orders", "Буйрутмалар"),
+    description: label(
+      "Услуги, сроки, стоимость и ход работы",
+      "Services, deadlines, pricing and progress",
+      "Кызматтар, мөөнөттөр, баалар жана иштин жүрүшү",
+    ),
+    create: label("Новый заказ", "New order", "Жаңы буйрутма"),
+  },
+  samples: {
+    path: "/laboratory/samples",
+    title: label("Образцы", "Samples", "Үлгүлөр"),
+    description: label(
+      "Регистрация проб и контроль движения в лабораторию",
+      "Sample registration and laboratory intake tracking",
+      "Үлгүлөрдү каттоо жана лабораторияга жеткирүүнү көзөмөлдөө",
+    ),
+    create: label("Новый образец", "New sample", "Жаңы үлгү"),
+  },
+} satisfies Record<
+  EntityKind,
+  { path: string; title: Copy; description: Copy; create: Copy }
+>;
+
+export const phrases = {
+  name: label("Название", "Name", "Аталышы"),
+  code: label("Код", "Code", "Код"),
+  region: label("Регион", "Region", "Аймак"),
+  district: label("Район", "District", "Район"),
+  company: label("Организация", "Company", "Уюм"),
+  category: label("Категория", "Category", "Категория"),
+  phone: label("Телефон", "Phone", "Телефон"),
+  email: label("Эл. почта", "Email", "Эл. почта"),
+  customerId: label("Клиент", "Customer", "Кардар"),
+  farmId: label("Хозяйство", "Farm", "Чарба"),
+  fieldId: label("Поле", "Field", "Талаа"),
+  fieldIds: label("Поля заказа", "Order fields", "Буйрутма талаалары"),
+  orderId: label("Заказ", "Order", "Буйрутма"),
+  type: label("Тип", "Type", "Түрү"),
+  status: label("Статус", "Status", "Абал"),
+  latitude: label("Широта, °", "Latitude, °", "Кеңдик, °"),
+  longitude: label("Долгота, °", "Longitude, °", "Узундук, °"),
+  areaHa: label("Площадь, га", "Area, ha", "Аянт, га"),
+  crops: label(
+    "Основные культуры через запятую",
+    "Principal crops, comma-separated",
+    "Негизги өсүмдүктөр, үтүр менен",
+  ),
+  crop: label("Культура", "Crop", "Өсүмдүк"),
+  previousCrop: label(
+    "Предыдущая культура",
+    "Previous crop",
+    "Мурунку өсүмдүк",
+  ),
+  variety: label("Сорт", "Variety", "Сорт"),
+  sowingDate: label("Дата посева", "Sowing date", "Себүү күнү"),
+  irrigation: label("Орошение", "Irrigation", "Сугаруу"),
+  soilType: label("Тип почвы", "Soil type", "Топурактын түрү"),
+  elevationM: label("Высота, м", "Elevation, m", "Бийиктик, м"),
+  owner: label("Владелец", "Owner", "Ээси"),
+  contactName: label("Контактное лицо", "Contact person", "Байланыш адамы"),
+  village: label("Населённый пункт", "Locality", "Калктуу конуш"),
+  address: label("Адрес", "Address", "Дарек"),
+  manager: label("Менеджер", "Manager", "Менеджер"),
+  agronomist: label("Агроном", "Agronomist", "Агроном"),
+  responsible: label("Ответственный", "Person responsible", "Жооптуу адам"),
+  labTechnician: label("Лаборант", "Lab technician", "Лаборант"),
+  assignee: label("Исполнитель", "Assignee", "Аткаруучу"),
+  lastContactAt: label("Последний контакт", "Last contact", "Акыркы байланыш"),
+  dueDate: label("Плановый срок", "Due date", "Пландалган мөөнөт"),
+  completedAt: label("Дата завершения", "Completion date", "Аяктаган күнү"),
+  sampledAt: label("Отбор образца", "Sampling date", "Үлгү алынган күн"),
+  receivedAt: label("Поступление", "Received at", "Кабыл алынган күн"),
+  gpsAccuracyM: label("Точность GPS, м", "GPS accuracy, m", "GPS тактыгы, м"),
+  depthCm: label("Глубина, см", "Depth, cm", "Тереңдик, см"),
+  method: label("Метод отбора", "Sampling method", "Үлгү алуу ыкмасы"),
+  discount: label("Скидка, сом", "Discount, KGS", "Арзандатуу, сом"),
+  paymentStatus: label("Оплата", "Payment", "Төлөм"),
+  sampleCount: label("План образцов", "Planned samples", "Үлгүлөрдүн планы"),
+  notes: label("Комментарии", "Notes", "Комментарийлер"),
+  search: label("Поиск по реестру", "Search records", "Реестрден издөө"),
+  allStatuses: label("Все статусы", "All statuses", "Бардык абалдар"),
+  recent: label(
+    "Сначала обновлённые",
+    "Recently updated first",
+    "Алгач жаңыртылгандар",
+  ),
+  alphabetical: label(
+    "По названию или коду",
+    "By name or code",
+    "Аталыш же код боюнча",
+  ),
+  newSort: label("Сначала новые", "Newest first", "Алгач жаңылар"),
+  empty: label(
+    "В реестре пока нет записей",
+    "There are no records yet",
+    "Реестрде азырынча жазуулар жок",
+  ),
+  noResults: label(
+    "Записи по этому запросу не найдены",
+    "No records match this search",
+    "Бул суроо боюнча жазуулар табылган жок",
+  ),
+  denied: label(
+    "Нет доступа к этому разделу",
+    "You do not have access to this section",
+    "Бул бөлүмгө кирүү мүмкүнчүлүгү жок",
+  ),
+  missing: label("Запись не найдена", "Record not found", "Жазуу табылган жок"),
+  retry: label("Повторить", "Retry", "Кайталоо"),
+  back: label("Вернуться к списку", "Back to list", "Тизмеге кайтуу"),
+  changed: label("Обновлено", "Updated", "Жаңыртылды"),
+  created: label("Создано", "Created", "Түзүлдү"),
+  edit: label("Редактировать", "Edit", "Оңдоо"),
+  archive: label("Архивировать", "Archive", "Архивдөө"),
+  archiveText: label(
+    "Запись останется в истории. Архивировать её?",
+    "The record will remain in history. Archive it?",
+    "Жазуу тарыхта калат. Архивдейсизби?",
+  ),
+  archived: label("Запись архивирована", "Record archived", "Жазуу архивделди"),
+  saved: label("Изменения сохранены", "Changes saved", "Өзгөртүүлөр сакталды"),
+  cancel: label("Отмена", "Cancel", "Жокко чыгаруу"),
+  save: label("Сохранить", "Save", "Сактоо"),
+  processing: label("Сохранение…", "Saving…", "Сакталууда…"),
+  close: label("Закрыть", "Close", "Жабуу"),
+  discard: label(
+    "Закрыть форму без сохранения изменений?",
+    "Close the form and discard changes?",
+    "Өзгөртүүлөрдү сактабай форманы жабасызбы?",
+  ),
+  choose: label("Выберите вариант", "Select an option", "Тандоо"),
+  required: label("Обязательное поле", "Required field", "Милдеттүү талаа"),
+  page: label("Страница", "Page", "Барак"),
+  previous: label("Назад", "Previous", "Мурунку"),
+  next: label("Далее", "Next", "Кийинки"),
+  records: label("Записей", "Records", "Жазуулар"),
+  table: label("Таблица", "Table", "Таблица"),
+  cards: label("Карточки", "Cards", "Карточкалар"),
+  export: label("Экспорт CSV", "Export CSV", "CSV экспорттоо"),
+  overview: label("Обзор", "Overview", "Сереп"),
+  orderItems: label("Услуги", "Services", "Кызматтар"),
+  service: label("Услуга", "Service", "Кызмат"),
+  quantity: label("Количество", "Quantity", "Саны"),
+  unitPrice: label("Цена, сом", "Price, KGS", "Баа, сом"),
+  addService: label("Добавить услугу", "Add service", "Кызмат кошуу"),
+  removeService: label(
+    "Убрать услугу",
+    "Remove service",
+    "Кызматты алып салуу",
+  ),
+  orderTotal: label("Итого", "Total", "Жалпы"),
+  coordinates: label(
+    "Определить координаты",
+    "Get coordinates",
+    "Координаттарды аныктоо",
+  ),
+  locating: label(
+    "Определяем координаты…",
+    "Getting coordinates…",
+    "Координаттар аныкталууда…",
+  ),
+  geoError: label(
+    "Координаты недоступны. Введите их вручную.",
+    "Location is unavailable. Enter the coordinates manually.",
+    "Координаттар жеткиликсиз. Кол менен киргизиңиз.",
+  ),
+  recordFooter: label(
+    "Изменения сохраняются в этом браузере.",
+    "Changes are saved in this browser.",
+    "Өзгөртүүлөр бул браузерде сакталат.",
+  ),
+  updateError: label(
+    "Сохранить изменения не удалось",
+    "Could not save changes",
+    "Өзгөртүүлөр сакталган жок",
+  ),
+  relatedEmpty: label(
+    "Связанных записей пока нет",
+    "No related records yet",
+    "Байланыштуу жазуулар азырынча жок",
+  ),
+  print: label("Распечатать заказ", "Print order", "Буйрутманы басып чыгаруу"),
+  total: label("Стоимость заказа", "Order total", "Буйрутманын баасы"),
+  timeline: label("История статусов", "Status history", "Абалдардын тарыхы"),
+};
+
+export const statusLabels: Record<string, Copy> = {
+  private: label("Частное", "Private", "Жеке"),
+  family: label("Фермерское", "Family farm", "Фермердик"),
+  cooperative: label("Кооператив", "Cooperative", "Кооператив"),
+  company: label("Агрокомпания", "Agribusiness", "Агрокомпания"),
+  government: label("Госорганизация", "Government", "Мамлекеттик уюм"),
+  research: label("Исследовательское", "Research", "Изилдөөчү"),
+  lead: label("Новый контакт", "Lead", "Жаңы байланыш"),
+  prospect: label("Потенциальный", "Prospect", "Потенциалдуу"),
+  active: label("Активно", "Active", "Активдүү"),
+  inactive: label("Неактивно", "Inactive", "Активдүү эмес"),
+  archived: label("В архиве", "Archived", "Архивде"),
+  new: label("Новый", "New", "Жаңы"),
+  scheduled: label("Запланировано", "Scheduled", "Пландалды"),
+  surveyed: label("Обследовано", "Surveyed", "Изилденди"),
+  "awaiting-confirmation": label(
+    "Ожидает подтверждения",
+    "Awaiting confirmation",
+    "Ырастоо күтүлүүдө",
+  ),
+  confirmed: label("Подтверждён", "Confirmed", "Ырасталды"),
+  "field-survey": label("Обследование", "Field survey", "Талаа изилдөөсү"),
+  "laboratory-processing": label(
+    "В лаборатории",
+    "Laboratory processing",
+    "Лабораторияда",
+  ),
+  "quality-review": label(
+    "Контроль качества",
+    "Quality review",
+    "Сапатты көзөмөлдөө",
+  ),
+  "report-preparation": label(
+    "Подготовка отчёта",
+    "Report preparation",
+    "Отчёт даярдалууда",
+  ),
+  ready: label("Готов", "Ready", "Даяр"),
+  delivered: label("Выдан", "Delivered", "Берилди"),
+  cancelled: label("Отменён", "Cancelled", "Жокко чыгарылды"),
+  unpaid: label("Не оплачен", "Unpaid", "Төлөнгөн жок"),
+  "partially-paid": label(
+    "Частично оплачен",
+    "Partially paid",
+    "Жарым-жартылай төлөндү",
+  ),
+  paid: label("Оплачен", "Paid", "Төлөндү"),
+  refunded: label("Возврат", "Refunded", "Кайтарылды"),
+  soil: label("Почва", "Soil", "Топурак"),
+  water: label("Вода", "Water", "Суу"),
+  "plant-tissue": label(
+    "Растительный материал",
+    "Plant tissue",
+    "Өсүмдүк материалы",
+  ),
+  draft: label("Черновик", "Draft", "Сомдомо"),
+  registered: label("Зарегистрирован", "Registered", "Катталды"),
+  collected: label("Отобран", "Collected", "Алынды"),
+  "in-transit": label("В пути", "In transit", "Жолдо"),
+  received: label("Получен", "Received", "Кабыл алынды"),
+  "in-preparation": label("Подготовка", "In preparation", "Даярдалууда"),
+  "in-analysis": label("На анализе", "In analysis", "Анализде"),
+  approved: label("Утверждён", "Approved", "Бекитилди"),
+  "report-generated": label(
+    "Отчёт сформирован",
+    "Report generated",
+    "Отчёт түзүлдү",
+  ),
+  rejected: label("Отклонён", "Rejected", "Четке кагылды"),
+};
+
+export function statusText(value: string, language: Language) {
+  return statusLabels[value]?.[language] ?? value;
+}
+
+export function locale(language: Language) {
+  return { ru: "ru-KG", en: "en", ky: "ky-KG" }[language];
+}

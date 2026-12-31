@@ -1,0 +1,201 @@
+.panel {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: hidden;
+}
+.header,
+.title,
+.actions,
+.form header,
+.form footer {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.header,
+.form header {
+  justify-content: space-between;
+}
+.header {
+  flex-wrap: wrap;
+  padding: 0.9rem 1rem;
+}
+.title {
+  min-width: 0;
+}
+.title p,
+.title h2,
+.form h3 {
+  margin: 0;
+}
+.title h2 {
+  font-size: 1rem;
+}
+.title p,
+.message,
+.tableWrap small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.title p {
+  margin-top: 0.15rem;
+}
+.icon {
+  display: grid;
+  flex: 0 0 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border-radius: 0.63rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.message {
+  border-top: 1px solid var(--border);
+  margin: 0;
+  padding: 1rem;
+}
+.message p {
+  margin: 0;
+}
+.message button {
+  margin-top: 0.6rem;
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.tableWrap table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+}
+.tableWrap th,
+.tableWrap td {
+  min-width: 0;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  font-size: 0.84rem;
+}
+.tableWrap thead th {
+  background: var(--secondary);
+  color: var(--muted);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+.tableWrap th[scope="row"] {
+  font-weight: 740;
+}
+.tableWrap small {
+  display: block;
+  margin-top: 0.18rem;
+  font-weight: 500;
+}
+.tableWrap td:first-of-type {
+  color: var(--primary);
+}
+.value {
+  white-space: nowrap;
+  font-weight: 750;
+}
+.actions {
+  gap: 0.25rem;
+  justify-content: flex-end;
+}
+.actions button {
+  height: 1.95rem;
+  min-height: 1.95rem;
+  min-width: 1.95rem;
+  padding: 0;
+}
+.actions button:disabled {
+  opacity: 0.45;
+}
+.success,
+.failure {
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  margin: 0.4rem 1rem 0.65rem;
+  font-size: 0.82rem;
+}
+.success {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.failure {
+  color: color-mix(in srgb, var(--danger) 65%, var(--ink));
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+}
+.dialog {
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 1rem 3rem #0003;
+}
+.dialog::backdrop {
+  background: #090f0bc2;
+}
+.form header,
+.form footer,
+.form fieldset {
+  padding: 0.85rem 1rem;
+}
+.form header {
+  border-bottom: 1px solid var(--border);
+}
+.form h3 {
+  font-size: 1.16rem;
+}
+.form fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 0.75rem;
+}
+.form fieldset label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 680;
+  font-size: 0.83rem;
+}
+.form fieldset input,
+.form fieldset select,
+.form fieldset textarea {
+  min-height: 2.4rem;
+  min-width: 0;
+  width: 100%;
+  padding: 0.42rem 0.58rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 450;
+}
+.form fieldset textarea {
+  resize: vertical;
+}
+.form fieldset .failure {
+  margin: 0;
+}
+.full {
+  grid-column: 1 / -1;
+}
+.form footer {
+  border-top: 1px solid var(--border);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+@media (max-width: 460px) {
+  .form fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,604 @@
+.layout {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.workLayout {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1rem clamp(0.75rem, 4vw, 2rem);
+}
+.heading,
+.headingTitle,
+.filters,
+.paging,
+.search,
+.toolbar,
+.toolbar a,
+.reportActions,
+.dialogHeader,
+.dialogFooter,
+.documentHeader,
+.sample > header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.heading,
+.toolbar,
+.filters,
+.dialogHeader,
+.documentHeader,
+.sample > header {
+  justify-content: space-between;
+}
+.heading {
+  flex-wrap: wrap;
+}
+.heading h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4vw, 2.07rem);
+  letter-spacing: -0.04em;
+}
+.heading p,
+.muted {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.heading p {
+  margin: 0.23rem 0 0;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.panel {
+  padding: 1rem;
+  min-width: 0;
+}
+.panel p:first-child {
+  margin-top: 0;
+}
+.registry {
+  overflow: hidden;
+}
+.presentationExample {
+  display: none;
+  padding: 1rem;
+}
+:global(html[data-showcase-presentation]) .presentationExample {
+  display: block;
+}
+:global(html[data-showcase-presentation]) .presentationEmpty {
+  display: none;
+}
+.presentationExample summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+.presentationExample details > p {
+  margin-block: 0.65rem;
+}
+.presentationExample iframe {
+  width: 100%;
+  height: 65dvh;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--border);
+}
+.filters {
+  padding: 0.75rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.search {
+  justify-content: flex-start;
+  width: min(100%, 22rem);
+  border: 1px solid var(--border);
+  padding: 0.48rem 0.63rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+}
+.search:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.search input:focus-visible {
+  outline: none;
+}
+.tableWrap,
+.measurementWrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+.table th,
+.table td {
+  border-top: 1px solid var(--border);
+  padding: 0.6rem 0.83rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.table thead th {
+  background: var(--secondary);
+  color: var(--muted);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+.table :is(th, td) small {
+  display: block;
+  margin-top: 0.16rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 480;
+}
+.table th a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-weight: 760;
+}
+.table th a:hover,
+.toolbar a:hover {
+  color: var(--primary);
+}
+.table th a svg {
+  flex: 0 0 auto;
+}
+.empty {
+  padding: 2rem 1rem;
+  margin: 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.85rem;
+}
+.paging {
+  justify-content: flex-end;
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.81rem;
+}
+.paging button:disabled,
+.heading button:disabled,
+.dialog button:disabled,
+.reportActions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.toolbar {
+  flex-wrap: wrap;
+}
+.toolbar a {
+  justify-content: flex-start;
+  width: fit-content;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 710;
+}
+.toolbar a svg {
+  flex: 0 0 auto;
+}
+.reportActions {
+  flex-wrap: wrap;
+}
+.document {
+  width: min(100%, 57rem);
+  justify-self: center;
+  padding: clamp(1rem, 3.5vw, 2.4rem);
+  min-width: 0;
+  color: var(--ink);
+}
+.documentHeader {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.demo {
+  padding: 0.28rem 0.53rem;
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--border));
+  border-radius: 0.34rem;
+  color: color-mix(in srgb, var(--warning) 52%, var(--ink));
+  background: color-mix(in srgb, var(--warning) 12%, var(--surface));
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+}
+.reportHeading {
+  margin-block: 1.1rem 0.95rem;
+}
+.reportHeading h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.7vw, 2.1rem);
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+.reportHeading p {
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+}
+.facts,
+.sampleFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+  margin: 0;
+}
+.facts {
+  border-block: 1px solid var(--border);
+  padding: 0.8rem 0;
+}
+.facts div,
+.sampleFacts div {
+  min-width: 0;
+}
+.facts dt,
+.sampleFacts dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.facts dd,
+.sampleFacts dd {
+  margin: 0.14rem 0 0;
+  overflow-wrap: anywhere;
+  font-size: 0.84rem;
+  font-weight: 660;
+}
+.reportSamples {
+  display: grid;
+  gap: 0.82rem;
+  margin-top: 1.05rem;
+}
+.reportSamples h2,
+.reportNotes h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.reportSamples h2 span {
+  color: var(--muted);
+  padding-inline: 0.4rem;
+  font-size: 0.77rem;
+  font-weight: 740;
+}
+.fieldReportMap {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.05rem;
+  break-inside: avoid;
+}
+.fieldReportMap figcaption h2 {
+  font-size: 1rem;
+}
+.fieldReportMap figcaption p {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.fieldReportMap svg {
+  display: block;
+  width: 100%;
+  max-height: 16rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--secondary);
+}
+.fieldReportMap path {
+  fill: var(--primary-soft);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.fieldReportMap circle {
+  fill: var(--primary);
+  stroke: var(--surface);
+  stroke-width: 1.4;
+}
+.fieldReportMap text {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 2.3;
+  paint-order: stroke;
+  font-size: 12px;
+  font-weight: 800;
+}
+.fieldReportMap ol {
+  display: flex;
+  gap: 0.26rem 1.75rem;
+  flex-wrap: wrap;
+  list-style: decimal;
+  padding-inline-start: 1.4rem;
+  font-size: 0.76rem;
+}
+.sample {
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding-top: 0.69rem;
+  min-width: 0;
+}
+.sample > header {
+  gap: 0.55rem;
+  padding: 0 0.72rem;
+}
+.sample h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+}
+.sample p {
+  margin: 0.18rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.sampleFacts {
+  padding: 0.6rem 0.72rem;
+}
+.approved {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.23rem;
+  padding: 0.22rem 0.43rem;
+  border-radius: 0.3rem;
+  white-space: nowrap;
+  color: var(--primary);
+  background: var(--primary-soft);
+  font-size: 0.7rem;
+  font-weight: 740;
+}
+.archive {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.measurements {
+  min-width: 29rem;
+}
+.value {
+  white-space: nowrap;
+  font-weight: 740;
+}
+.reportNotes {
+  display: grid;
+  gap: 0.67rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+}
+.reportNotes p {
+  color: var(--muted);
+  white-space: pre-wrap;
+  margin: 0.23rem 0 0;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 0.85rem;
+  box-shadow: 0 1rem 3rem #0003;
+  margin: auto;
+  padding: 0;
+}
+.dialog::backdrop {
+  background: #090f0bc2;
+}
+.dialogHeader,
+.dialogFooter,
+.form fieldset {
+  padding: 0.85rem 1rem;
+}
+.dialogHeader h2 {
+  margin: 0;
+  font-size: 1.16rem;
+}
+.dialogHeader {
+  border-bottom: 1px solid var(--border);
+}
+.dialogFooter {
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+}
+.form fieldset {
+  display: grid;
+  gap: 0.63rem;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.form fieldset p {
+  margin: 0;
+}
+.form label {
+  display: grid;
+  gap: 0.29rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 690;
+}
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 0.45rem;
+  min-height: 2.3rem;
+  padding: 0.45rem 0.55rem;
+  font: inherit;
+  font-weight: 450;
+}
+.form textarea {
+  resize: vertical;
+}
+.error {
+  padding: 0.5rem 0.64rem;
+  font-size: 0.81rem;
+  border-radius: 0.46rem;
+  color: color-mix(in srgb, var(--danger) 72%, var(--ink));
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+@media (max-width: 480px) {
+  .heading .icon {
+    display: none;
+  }
+  .document {
+    padding: 0.78rem;
+  }
+  .facts,
+  .sampleFacts {
+    gap: 0.46rem 0.65rem;
+  }
+  .sample > header {
+    flex-wrap: wrap;
+  }
+}
+@page agroscan-report {
+  size: A4 portrait;
+  margin: 13mm 12mm;
+}
+@media print {
+  :global(html):has(.document),
+  :global(body):has(.document) {
+    background: white;
+    color: #142019;
+    color-scheme: light;
+    min-width: 0;
+  }
+  :global(body):has(.document) :global(.sidebar),
+  :global(body):has(.document) :global(.topbar),
+  :global(body):has(.document) :global(.skip-link),
+  :global(body):has(.document) :global(nextjs-portal),
+  :global(body):has(.document) .toolbar {
+    display: none !important;
+  }
+  :global(body):has(.document) :global(.workspace-body),
+  :global(body):has(.document) :global(.workspace-content) {
+    margin: 0;
+    padding: 0;
+    width: auto;
+    max-width: none;
+    min-height: 0;
+  }
+  :global(body):has(.document) .layout {
+    display: block;
+  }
+  .workLayout {
+    padding: 0;
+  }
+  .document {
+    --surface: #fff;
+    --secondary: #eef2ef;
+    --ink: #142019;
+    --muted: #414e45;
+    --border: #c6d0c8;
+    --primary: #166534;
+    --primary-soft: #edf4ee;
+    --warning: #944e12;
+    page: agroscan-report;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+    color: #142019;
+    print-color-adjust: exact;
+  }
+  .document h1 {
+    font-size: 20pt;
+  }
+  .documentHeader,
+  .sample > header,
+  .sampleFacts,
+  .reportSamples > h2,
+  .reportNotes h2 {
+    break-after: avoid;
+  }
+  .reportSamples {
+    display: block;
+  }
+  .sample {
+    margin-block: 0.65rem;
+  }
+  .measurementWrap {
+    overflow: visible;
+  }
+  .measurements {
+    min-width: 0;
+  }
+  .measurements thead {
+    display: table-header-group;
+  }
+  .measurements :is(th, td) {
+    font-size: 8pt;
+    padding: 2mm;
+    white-space: normal;
+  }
+  .measurements tr {
+    break-inside: avoid;
+  }
+  .compactPrint .documentHeader {
+    padding-bottom: 0.48rem;
+  }
+  .compactPrint .reportHeading {
+    margin-block: 0.55rem;
+  }
+  .compactPrint .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-block: 0.42rem;
+  }
+  .compactPrint :is(.facts, .sampleFacts) {
+    gap: 0.3rem 0.6rem;
+  }
+  .compactPrint .fieldReportMap {
+    margin-top: 0.5rem;
+  }
+  .compactPrint .fieldReportMap svg {
+    max-height: 34mm;
+  }
+  .compactPrint .reportSamples {
+    margin-top: 0.55rem;
+  }
+  .compactPrint .sample {
+    margin-block: 0.28rem;
+  }
+  .compactPrint .sampleFacts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-block: 0.36rem;
+  }
+  .compactPrint .reportNotes {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.55rem 0.85rem;
+    margin-top: 0.54rem;
+    padding-top: 0.46rem;
+    line-height: 1.27;
+  }
+  .compactPrint .reportNotes h3 {
+    font-size: 0.82rem;
+  }
+  .compactPrint .reportNotes p {
+    font-size: 8.5pt;
+    margin-top: 0.16rem;
+  }
+}

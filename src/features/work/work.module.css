@@ -1,0 +1,185 @@
+.authPage {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: var(--bg);
+}
+.authCard {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 440px);
+  padding: 26px;
+}
+.authCard h1,
+.work h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 850;
+}
+.authCard > p,
+.work p {
+  color: var(--muted);
+}
+.authCard > a {
+  color: var(--primary);
+  font-weight: 750;
+}
+.form {
+  display: grid;
+  gap: 10px;
+}
+.form label {
+  display: grid;
+  gap: 4px;
+  font-weight: 730;
+  font-size: 13px;
+}
+.form input:not([type="hidden"]),
+.form select,
+.form textarea {
+  display: block;
+  width: 100%;
+  min-height: 41px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.form textarea {
+  resize: vertical;
+}
+.reportChoices {
+  display: grid;
+  gap: 0.32rem;
+  min-width: 0;
+  margin-top: 0.6rem;
+  border: 0;
+}
+.reportChoices legend {
+  font-weight: 750;
+}
+.form .reportChoices label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.38rem;
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.form .reportChoices input[type="checkbox"] {
+  flex: 0 0 1.1rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  min-height: 0;
+  accent-color: var(--primary);
+}
+.form small,
+.recordsPanel small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.form button {
+  justify-self: start;
+}
+.form [role="alert"] {
+  color: var(--danger);
+}
+.formColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.work {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  padding: 20px clamp(16px, 4vw, 50px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.header > :first-child {
+  margin-right: auto;
+}
+.header > a {
+  color: var(--primary);
+  font-weight: 750;
+}
+.materialFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.materialFilters [aria-current="page"] {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.boundarySketch {
+  display: grid;
+  gap: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  padding: 0.7rem;
+}
+.boundarySketch > div:first-of-type {
+  border-radius: 0.55rem;
+  overflow: hidden;
+}
+.sketchActions {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.sketchActions label {
+  flex: 1 1 12rem;
+}
+.records {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.recordsPanel {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+.recordsPanel h2 {
+  font-size: 18px;
+  font-weight: 850;
+}
+.recordsPanel ul {
+  max-height: 310px;
+  overflow: auto;
+}
+.recordsPanel li {
+  overflow-wrap: anywhere;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+.recordsPanel form {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.organizations {
+  display: grid;
+  gap: 10px;
+}
+.organizations a {
+  display: block;
+  padding: 16px;
+  font-weight: 800;
+}
+.recordLink {
+  color: var(--primary);
+  font-weight: 800;
+}

@@ -1,0 +1,53 @@
+.panel {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+}
+.panel header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+.panel h2 {
+  font-weight: 800;
+  font-size: 16px;
+}
+.panel p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.editor,
+.text {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+.upload,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.upload input {
+  max-width: 100%;
+  font-size: 12px;
+}
+.text textarea {
+  resize: vertical;
+  min-height: 180px;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 8px;
+  font: 12px monospace;
+}
+.panel .error {
+  color: var(--danger);
+}

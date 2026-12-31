@@ -1,0 +1,105 @@
+.actions,
+.eventHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.chip {
+  width: fit-content;
+  padding: 0.3rem 0.62rem;
+  border: 1px solid var(--border);
+  border-radius: 10rem;
+  color: var(--muted);
+  background: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 740;
+}
+.chip[data-tone="approved"] {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: transparent;
+}
+.chip[data-tone="attention"] {
+  color: color-mix(in srgb, var(--warning) 48%, var(--ink));
+  background: color-mix(in srgb, var(--warning) 14%, var(--surface));
+  border-color: transparent;
+}
+.summary,
+.history {
+  padding: 0.9rem 1rem;
+  border-top: 1px solid var(--border);
+}
+.summary {
+  display: grid;
+  gap: 0.72rem;
+}
+.summary p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 0.83rem;
+}
+.actions > .negative {
+  color: color-mix(in srgb, var(--danger) 72%, var(--ink));
+}
+.actions > button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.history h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+}
+.history ol {
+  display: grid;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.history li {
+  display: grid;
+  gap: 0.22rem;
+  border-top: 1px solid var(--border);
+  padding-block: 0.55rem;
+}
+.history p,
+.history small {
+  font-size: 0.79rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.history small {
+  color: var(--muted);
+}
+.history details {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.history details li {
+  border: 0;
+  padding-block: 0.12rem;
+}
+.eventHeader {
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.eventHeader strong {
+  font-size: 0.82rem;
+}
+.decisionText {
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.45;
+  margin: 0;
+}
+@media (max-width: 460px) {
+  .actions > button {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

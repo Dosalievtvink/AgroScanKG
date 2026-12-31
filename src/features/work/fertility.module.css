@@ -1,0 +1,326 @@
+.materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.materials [aria-current="page"] {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  align-items: end;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+.filters label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 750;
+  font-size: 0.79rem;
+}
+.filters .series {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+}
+.filters :is(select, input) {
+  min-width: 0;
+  width: 100%;
+  min-height: 2.4rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 0.48rem;
+  color: var(--ink);
+  background: var(--surface);
+}
+.notice {
+  padding: 1rem;
+  border-radius: 0.6rem;
+  background: var(--secondary);
+}
+.context {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.context h2 {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 850;
+}
+.context p {
+  overflow-wrap: anywhere;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.65rem;
+}
+.metric {
+  display: grid;
+  align-content: space-between;
+  gap: 0.28rem;
+  padding: 0.8rem;
+}
+.metric dt,
+.chart p {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.metric dd {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.seriesComparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.7rem;
+  margin-top: 0.65rem;
+}
+.seriesCard {
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.seriesCard h3 {
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+.seriesCard dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.1rem;
+  margin-top: 0.5rem;
+}
+.seriesCard dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.seriesCard dd {
+  font-weight: 750;
+}
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 0.85rem;
+  align-items: start;
+}
+.chart {
+  min-width: 0;
+  padding: 0.9rem;
+}
+.chart h2 {
+  font-size: 1rem;
+  font-weight: 850;
+}
+.rangeAxis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.ranges {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+.ranges li {
+  display: grid;
+  gap: 0.22rem;
+}
+.ranges strong {
+  font-size: 0.82rem;
+}
+.ranges small {
+  color: var(--muted);
+  font-size: 0.71rem;
+}
+.track {
+  position: relative;
+  height: 0.52rem;
+  border-radius: 999px;
+  background: var(--secondary);
+}
+.track i,
+.track b {
+  position: absolute;
+  display: block;
+  background: var(--primary);
+}
+.track i {
+  top: 0.14rem;
+  height: 0.24rem;
+  border-radius: 999px;
+  opacity: 0.55;
+}
+.track b {
+  top: -0.08rem;
+  height: 0.68rem;
+  width: 0.68rem;
+  transform: translateX(-50%);
+  border-radius: 100%;
+}
+.histogram {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+.histogram li {
+  display: grid;
+  grid-template-rows: auto 7rem auto;
+  align-items: end;
+  gap: 0.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.histogram i {
+  display: block;
+  width: 100%;
+  background: var(--primary);
+  border-radius: 0.32rem 0.32rem 0 0;
+  opacity: 0.78;
+}
+.histogram small {
+  color: var(--muted);
+  font-size: 0.7rem;
+  min-height: 2.2rem;
+  overflow-wrap: anywhere;
+}
+.tableScroll {
+  margin-top: 0.6rem;
+  overflow: auto;
+}
+.tableScroll table {
+  width: 100%;
+  min-width: 49rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.8rem;
+}
+.tableScroll th,
+.tableScroll td {
+  padding: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+.tableScroll thead {
+  background: var(--secondary);
+}
+.tableScroll td {
+  font-variant-numeric: tabular-nums;
+}
+.paging {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+}
+.paging a {
+  color: var(--primary);
+  font-weight: 750;
+}
+.valueLabel,
+.temporalDates {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+.barTrack {
+  position: relative;
+  height: 0.75rem;
+  border-radius: 0.25rem;
+  background: var(--secondary);
+}
+.barTrack i,
+.barTrack b {
+  position: absolute;
+  inset-block: 0;
+  border-radius: inherit;
+  background: var(--primary);
+}
+.barTrack b {
+  width: 1px;
+}
+.history {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.history > h2 {
+  font-size: 1.15rem;
+  font-weight: 850;
+}
+.history > p {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.temporal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+.temporalAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 8.5rem;
+  padding-block: 0.18rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.temporalPlot {
+  display: block;
+  width: 100%;
+  height: 8.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.38rem;
+  background: var(--secondary);
+  color: var(--primary);
+}
+.temporalPlot line {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.temporalPlot circle {
+  fill: currentColor;
+  fill-opacity: 0.75;
+}
+.temporalDates {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.heatmap table {
+  width: 100%;
+  margin-top: 0.65rem;
+  border-collapse: separate;
+  border-spacing: 0.2rem;
+  table-layout: fixed;
+  text-align: center;
+  font-size: clamp(0.67rem, 2.6vw, 0.84rem);
+  font-variant-numeric: tabular-nums;
+}
+.heatmap td,
+.heatmap th {
+  padding: 0.32rem 0.12rem;
+  overflow-wrap: anywhere;
+}
+.heatmap td {
+  border: 1px solid var(--border);
+  border-radius: 0.28rem;
+}

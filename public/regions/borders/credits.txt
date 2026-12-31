@@ -1,0 +1,2 @@
+Districts and settlement outlines (simplified), except Manas district: © OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright . Kyrgyzstan extract via https://download.geofabrik.de/asia/kyrgyzstan.html 2026-12-24. Matched using name and point containment. Settlement outlines are not cadastral boundaries.
+Manas district only: geoBoundaries gbOpen KGZ ADM2 2010, simplified, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ https://www.geoboundaries.org/api/current/gbOpen/KGZ/ADM2/

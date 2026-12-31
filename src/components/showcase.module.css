@@ -1,0 +1,89 @@
+.clearance {
+  height: calc(4rem + env(safe-area-inset-bottom, 0px));
+}
+.dock {
+  position: fixed;
+  z-index: 23;
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+  max-width: calc(100vw - 1.5rem);
+  pointer-events: none;
+}
+.dock > * {
+  pointer-events: auto;
+}
+.controls,
+.actions,
+.shortcuts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.menu {
+  position: relative;
+}
+.menu summary {
+  min-height: 2.9rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.choices {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  display: grid;
+  min-width: 13rem;
+  padding: 0.35rem;
+}
+.choices :is(a, button),
+.shortcuts :is(a, button) {
+  padding: 0.55rem;
+  border-radius: 0.4rem;
+  text-align: left;
+  font-weight: 700;
+}
+.choices :is(a, button):hover,
+.shortcuts :is(a, button):hover {
+  background: var(--primary-soft);
+}
+.shortcuts {
+  padding: 0.3rem;
+}
+.tour {
+  width: min(21rem, 100%);
+  padding: 0.8rem;
+}
+.tour h2 {
+  font-size: 1.05rem;
+  font-weight: 820;
+}
+.tour small,
+.tour p {
+  color: var(--muted);
+}
+.tour p {
+  margin: 0.3rem 0 0.65rem;
+}
+:global(html[data-showcase-presentation]) :global(.workspace .sidebar),
+:global(html[data-showcase-presentation]) :global(.workspace .menu-trigger),
+:global(html[data-showcase-presentation])
+  :global(.workspace .topbar .breadcrumb) {
+  display: none;
+}
+:global(html[data-showcase-presentation]) :global(.workspace-body) {
+  margin-left: 0;
+  padding-bottom: 2.6rem;
+}
+:global(html[data-showcase-presentation]) :global(.metric-value) {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+@media print {
+  .clearance,
+  .dock {
+    display: none !important;
+  }
+}

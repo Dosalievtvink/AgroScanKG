@@ -1,0 +1,117 @@
+.layout {
+  display: grid;
+  gap: 18px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+}
+.card {
+  padding: 16px;
+  min-width: 0;
+}
+.card header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.card h2 {
+  flex: 1;
+  font-weight: 850;
+  font-size: 17px;
+}
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.form label {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 750;
+}
+.form input,
+.form select {
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  padding: 5px 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+}
+.hint {
+  padding: 12px 0 1px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.output {
+  border-top: 1px solid var(--border);
+  margin-top: 13px;
+  padding-top: 13px;
+}
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  font-weight: 800;
+}
+.total strong {
+  color: var(--primary);
+  font-size: 17px;
+}
+.output dl {
+  display: grid;
+  gap: 4px;
+  padding-block: 8px;
+}
+.output dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+}
+.output dd {
+  font-weight: 800;
+}
+.nutrients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.nutrients strong {
+  color: var(--ink);
+}
+@media (max-width: 550px) {
+  .layout > div:first-child {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.output .nutrients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nutrients meter{width:100%;accent-color:var(--primary)}
+.output .total{padding:16px;background:var(--primary-soft);border-radius:var(--card-radius);color:var(--ink);flex-wrap:wrap}
+.total strong{font-size:24px}
+@media print{
+.layout button,.card .form{display:none}
+.cards{display:block}
+.card{break-inside:avoid}
+}
+
+.summary { padding: var(--pad); }
+.summary > div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; border-top:1px solid var(--border); padding-top:12px; overflow-wrap:anywhere; }
+.summary small,.plan { color:var(--muted); font-size:13px; }
+.summary [data-saving="true"] { color:var(--primary); }
+@media (max-width:800px){.form :is(input,select){min-height:48px}}
+@media print{.card:has(.hint){display:none}.summary{break-inside:avoid}}
