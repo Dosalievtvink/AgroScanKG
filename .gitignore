@@ -10,5 +10,3 @@ next-env.d.ts
 *.log
 /AgroscanKG_20251211_104424_0000.pptx.pdf
 
-.vercel
-.env*
